@@ -14,11 +14,11 @@ dependencies:
   flutter_web_plugins:
     sdk: flutter
   gg_json: ^4.3.0
-  gg_shell: ^0.0.1
-  gg_shell_core: ^0.0.1
-  gg_shell_shadcn: ^0.0.1
+  gg_shell: ^1.0.0
+  gg_shell_core: ^1.0.0
+  gg_shell_shadcn: ^1.0.0
   gg_tree: ^2.9.0
-  gg_tree_supply_chain: ^0.0.1
+  gg_tree_supply_chain: ^1.0.0
   shadcn_ui: ^0.61.2
   shared_preferences: ^2.5.6
   supply_chain: ^5.7.0
