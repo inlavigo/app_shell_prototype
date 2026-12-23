@@ -4,11 +4,11 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
-import 'package:app_shell_prototype/src/app/shell_runtime.dart';
 import 'package:app_shell_prototype/src/apps/garden/garden_module.dart';
-import 'package:app_shell_prototype/src/automation/shell_remote.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

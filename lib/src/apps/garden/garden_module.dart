@@ -8,18 +8,14 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 import 'package:gg_tree/gg_tree.dart';
+import 'package:gg_tree_supply_chain/gg_tree_supply_chain.dart';
+import 'package:shadcn_ui/shadcn_ui.dart' show LucideIcons;
 import 'package:supply_chain/supply_chain.dart';
 
-import '../../app/app_module.dart';
-import '../../shell/shell_action.dart';
-import '../../tree_supply/realtime.dart';
-import '../../tree_supply/tree_supply.dart';
-import '../../ui_tree/ui.dart';
-import '../../ui_tree/ui_node.dart';
-import '../../ui_tree/ui_text.dart';
-import '../../widgets/place_page.dart';
-import '../../widgets/search_results.dart';
 import '../example_taps.dart';
 import '../plantings/plantings_module.dart';
 import '../water_taps/water_taps_module.dart';
@@ -60,7 +56,7 @@ class GardenModule extends AppModule {
     ),
     view: 'home',
     rents: rent(
-      icon: 'sprout',
+      icon: 'garden.sprout',
       subtitle: text(
         'What do you want to open?',
         de: 'Was möchtest du öffnen?',
@@ -99,6 +95,15 @@ class GardenModule extends AppModule {
 
   // ...........................................................................
   @override
+  Map<String, ShellIconBuilder> get icons => {
+    'garden.info': fontIcon(LucideIcons.info),
+    'garden.languages': fontIcon(LucideIcons.languages),
+    'garden.settings': fontIcon(LucideIcons.settings),
+    'garden.sprout': fontIcon(LucideIcons.sprout),
+  };
+
+  // ...........................................................................
+  @override
   Map<String, PlaceBuilder> get views => {
     'home': (_, place) => _TilesView(
       places: [for (final app in UiNode(place).childrenOf(UiKind.app)) app],
@@ -126,7 +131,7 @@ class GardenModule extends AppModule {
   @override
   Map<String, ShellAction> get actions => {
     'openSettings': ShellAction(
-      icon: 'settings',
+      icon: 'garden.settings',
       label: text('Settings', de: 'Einstellungen', fr: 'Réglages'),
       run: (c) => c.shell.navigation.open(c.shell.tree.childByPath('settings')),
     ),
@@ -149,7 +154,7 @@ class GardenModule extends AppModule {
     // The languages are chosen in the UI tree and used in the supply chain
     const keys = ['first', 'second', 'third'];
     for (final key in keys) {
-      TreeSupply.addValue<String>(
+      UiSupplyChain.addValue<String>(
         scope: app.scope,
         key: '${key}Language',
         node: app.node,
@@ -183,7 +188,7 @@ class GardenModule extends AppModule {
     label: text('Settings', de: 'Einstellungen', fr: 'Réglages'),
     isOverlay: true,
     rents: rent(
-      icon: 'settings',
+      icon: 'garden.settings',
       subtitle: text(
         'They hold for all apps',
         de: 'Sie gelten für alle Apps',
@@ -224,7 +229,11 @@ class GardenModule extends AppModule {
               'Un prototype pour une coque applicative. Le jardin n’est qu’un '
               'exemple.',
         ),
-        tile: tile(icon: 'info', color: '94a3b8', summary: 'Prototype 0.1'),
+        tile: tile(
+          icon: 'garden.info',
+          color: '94a3b8',
+          summary: 'Prototype 0.1',
+        ),
       ),
     ],
   );
@@ -257,7 +266,7 @@ class GardenModule extends AppModule {
             'textes dans toutes.',
       ),
       tile: tile(
-        icon: 'languages',
+        icon: 'garden.languages',
         color: '60a5fa',
         summary: text(
           'Display and search',

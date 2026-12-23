@@ -2,7 +2,7 @@
 
 | Field  | Value                                            |
 | ------ | ------------------------------------------------ |
-| Status | review: pushed on 2026-12-23, pull requests open |
+| Status | done: published on 2026-12-23                    |
 
 ## Goal
 
@@ -26,7 +26,8 @@ All requirements of the quarter:
 - [integration](../requirements/integration.md) — `req-int-001` to `007`
 - [automation](../requirements/automation.md) — `req-auto-001` to `011`
 
-All of them are accepted.
+All of them are done, except `req-shell-007`, `req-auto-006` and
+`req-int-004`. They stay accepted, see [Review](#review).
 
 The target picture is in
 [architecture](../architecture/architecture.md).
@@ -219,9 +220,8 @@ What they found was fixed in the same ticket, each fix with a test:
   [architecture](../architecture/architecture.md#what-the-review-has-corrected)
 
 Left open on purpose, and listed in the
-[app shell guide](../../../../doc/en/guides/app-shell-guide.md#settle-before-the-real-shell):
-unmounting, constants for all keys of the schema, and one language of the
-outside per remote.
+[app shell guide](../../../../doc/en/guides/app-shell-guide.md#know-what-is-open):
+unmounting and one language of the outside per remote.
 
 Not met, although a requirement asks for it:
 
@@ -237,4 +237,5 @@ Not met, although a requirement asks for it:
 - Save the app data, e.g. one file per outermost planting
 - Connect the back button of Android
 - Build the MCP server and its channel to the app
-- Move the folders into packages, in the order of the guide
+- Move the folders into packages: done with ticket
+  [001](001-cut-the-app-shell-into-packages.md)

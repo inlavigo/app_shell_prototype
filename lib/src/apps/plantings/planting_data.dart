@@ -5,10 +5,8 @@
 // found in the LICENSE file in the root of this package.
 
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_tree/gg_tree.dart';
-
-import '../../ui_tree/ui.dart';
-import '../../ui_tree/ui_text.dart';
 
 // .............................................................................
 /// The plantings of the user: trees in which a planting inherits what it does
@@ -17,7 +15,7 @@ List<Tree<Json>> examplePlantings() => [
   _planting(
     'vegetables',
     text('Vegetable Garden', de: 'Gemüsegarten', fr: 'Potager'),
-    icon: 'listTree',
+    icon: 'plantings.listTree',
     color: '5eead4',
     values: {
       'collection': 'Kitchen Garden',
@@ -30,7 +28,7 @@ List<Tree<Json>> examplePlantings() => [
       _planting(
         'pumpkins',
         text('Pumpkins', de: 'Kürbisse', fr: 'Citrouilles'),
-        icon: 'sprout',
+        icon: 'plantings.sprout',
         color: 'fbbf24',
         values: {
           'supply': {'valve': 2},
@@ -39,7 +37,7 @@ List<Tree<Json>> examplePlantings() => [
       _planting(
         'herbs',
         text('Herb Bed', de: 'Kräuterbeet', fr: 'Carré d’herbes'),
-        icon: 'leaf',
+        icon: 'plantings.leaf',
         color: '5eead4',
         values: {
           'supply': {'tap': 'rainBarrel', 'valve': 3},
@@ -52,13 +50,13 @@ List<Tree<Json>> examplePlantings() => [
             ('chives', text('Chives', de: 'Schnittlauch', fr: 'Ciboulette')),
             ('thyme', text('Thyme', de: 'Thymian', fr: 'Thym')),
           ])
-            _planting(key, name, icon: 'sprout', color: 'c4a7f7'),
+            _planting(key, name, icon: 'plantings.sprout', color: 'c4a7f7'),
         ],
       ),
       _planting(
         'cherryTomatoes',
         text('Cherry Tomatoes', de: 'Kirschtomaten', fr: 'Tomates cerises'),
-        icon: 'cherry',
+        icon: 'plantings.cherry',
         color: 'f87171',
       ),
     ],
@@ -66,7 +64,7 @@ List<Tree<Json>> examplePlantings() => [
   _planting(
     'fruitTrees',
     text('Fruit Trees', de: 'Obstbäume', fr: 'Arbres fruitiers'),
-    icon: 'trees',
+    icon: 'plantings.trees',
     color: 'c4a7f7',
     values: {
       'collection': 'Orchard',
@@ -77,7 +75,7 @@ List<Tree<Json>> examplePlantings() => [
   _planting(
     'roseBed',
     text('Rose Bed', de: 'Rosenbeet', fr: 'Massif de roses'),
-    icon: 'flower2',
+    icon: 'plantings.flower2',
     color: 'fbbf24',
     values: {
       'collection': 'Front Yard',

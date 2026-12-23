@@ -8,7 +8,7 @@ Goal of all requirements here:
 
 ## req-shell-001: Rentable corner buttons
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The shell has one button top left and one top right; whoever
   rents a button sets its icon, its action and whether it is shown
@@ -20,7 +20,7 @@ Goal of all requirements here:
 
 ## req-shell-002: Rentable icon, title and subtitle
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The header shows an icon, a title and a subtitle, each rentable
   on its own
@@ -30,7 +30,7 @@ Goal of all requirements here:
 
 ## req-shell-003: Toolbar with a context and a global section
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The header shows a row of icon actions with a section each view
   fills itself and a section for global actions at the far right
@@ -41,7 +41,7 @@ Goal of all requirements here:
 
 ## req-shell-004: Help text in the footer
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The footer shows a help text that belongs to the current context
 - Why: stated by Gabriel on 2026-12-23; click dummy rule "help texts always
@@ -50,7 +50,7 @@ Goal of all requirements here:
 
 ## req-shell-005: Slots follow the navigation
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: When the user moves in any navigation hierarchy, all slots
   switch to the new place without the view doing anything
@@ -60,7 +60,7 @@ Goal of all requirements here:
 
 ## req-shell-006: Rent a slot at runtime
 
-- Status: accepted
+- Status: done
 - Priority: should
 - Statement: A mounted view can rent a slot with values only it knows, and
   the slot falls back to the declared value when the view is gone
@@ -82,7 +82,7 @@ Goal of all requirements here:
 
 ## req-shell-008: Rentable search in the header
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The header has a search that opens a search field in place of
   the title, and the active place rents it: it receives what the user types

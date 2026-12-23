@@ -7,7 +7,7 @@
   // The DNA layers, in application order — later layers win. Package
   // names as declared in pubspec.yaml / package.json, never paths.
   // Transitive parents come from each layer's own dna/_dna.json.
-  "layers": ["gg_json", "gg_router", "gg_tree", "gg_tree_expressions", "gg_value", "supply_chain", "supply_chain_flutter", "dna_ggsuite", "dna_plan"],
+  "layers": ["dna_ggsuite", "dna_plan"],
 
   "vars": {
     "dnaCopyrightHolder": "inlavigo",

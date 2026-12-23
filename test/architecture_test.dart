@@ -8,45 +8,15 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Keeps the rules of the app shell guide. When one of these tests fails, the
-/// code has to change, or the guide.
+/// Keeps the rules of the app shell guide that concern the apps. When one of
+/// these tests fails, the code has to change, or the guide. The packages of
+/// the shell check their own rules.
 void main() {
-  /// What each folder of `lib/src` may use. A folder is a package to be, so
-  /// the arrows must point in one direction.
-  const allowed = {
-    'ui_tree': <String>{},
-    'search': {'ui_tree'},
-    'workflow': {'ui_tree'},
-    'undo': <String>{},
-    'tree_supply': {'ui_tree'},
-    'shell': {'ui_tree', 'workflow', 'undo'},
-    'navigation': {'ui_tree', 'workflow', 'shell'},
-    'supply': {'ui_tree', 'shell', 'tree_supply'},
-    'automation': {'supply', 'tree_supply'},
-    'app': {'ui_tree', 'shell', 'navigation', 'supply', 'tree_supply'},
-    'widgets': {'ui_tree', 'search', 'shell', 'supply', 'app'},
-  };
-
-  /// These run without Flutter
-  const pureDart = {
-    'ui_tree',
-    'search',
-    'workflow',
-    'undo',
-    'tree_supply',
-    'shell',
-    'supply',
-    'automation',
-  };
-
   final files = Directory('lib/src')
       .listSync(recursive: true)
       .whereType<File>()
       .where((e) => e.path.endsWith('.dart'))
       .toList();
-
-  String folderOf(String path) =>
-      Uri.file(path).pathSegments.skipWhile((e) => e != 'src').elementAt(1);
 
   /// The files a file imports from this package, relative or by its name
   Iterable<String> importsOf(File file) => [
@@ -72,36 +42,11 @@ void main() {
         : null;
   }
 
-  test('folders only use what they may use', () {
-    final wrong = <String>[];
-    for (final file in files) {
-      // The demo apps and the files next to the folders are no packages to be
-      final folder = folderOf(file.path);
-      if (folder == 'apps' || folder.endsWith('.dart')) {
-        continue;
-      }
-      expect(allowed, contains(folder), reason: 'A folder without rules');
-
-      for (final import in importsOf(file)) {
-        final other = folderOf(import);
-        if (other != folder && !allowed[folder]!.contains(other)) {
-          wrong.add('${file.path} uses $other');
-        }
-      }
-    }
-    expect(wrong, isEmpty);
-  });
-
-  test('the core runs without Flutter', () {
-    final flutter = RegExp(
-      r"'package:(flutter|flutter_web_plugins|gg_router|material_ui|"
-      'shadcn_ui|shared_preferences|supply_chain_flutter)/',
-    );
+  test('the packages are used by their public API only', () {
+    final inside = RegExp(r"'package:(?!app_shell_prototype/)\w+/src/");
     final wrong = [
       for (final file in files)
-        if (pureDart.contains(folderOf(file.path)) &&
-            flutter.hasMatch(file.readAsStringSync()))
-          file.path,
+        if (inside.hasMatch(file.readAsStringSync())) file.path,
     ];
     expect(wrong, isEmpty);
   });
@@ -135,18 +80,15 @@ void main() {
     expect(wrong, isEmpty);
   });
 
-  /// Views are the widgets of the shell and the files of the apps that
-  /// show their places
-  final views = files.where(
-    (e) => folderOf(e.path) == 'widgets' || e.path.endsWith('_views.dart'),
-  );
+  /// Views are the files of the apps that show their places
+  final views = files.where((e) => e.path.endsWith('_views.dart'));
 
   test('views have no state of their own', () {
     // The moisture meter shows what only flows. See the app shell guide.
     const allowed = {'planting_views.dart: _MoistureMeterState'};
     final states = RegExp(r'class (\w+) extends State<');
     final wrong = [
-      for (final file in views.where((e) => appOf(e.path) != null))
+      for (final file in views)
         for (final match in states.allMatches(file.readAsStringSync()))
           '${file.uri.pathSegments.last}: ${match.group(1)}',
     ].where((e) => !allowed.contains(e));

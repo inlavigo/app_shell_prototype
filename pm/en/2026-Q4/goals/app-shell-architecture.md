@@ -28,3 +28,4 @@ is built.
 - [ui-tree](../requirements/ui-tree.md)
 - [integration](../requirements/integration.md)
 - [automation](../requirements/automation.md)
+- [packages](../requirements/packages.md)

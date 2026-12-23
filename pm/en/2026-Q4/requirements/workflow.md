@@ -7,7 +7,7 @@ Goal of all requirements here:
 
 ## req-flow-001: Workflows of steps
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A workflow is an ordered sequence of steps with one widget per
   step, and inside a workflow the corner buttons go one step back and one
@@ -18,7 +18,7 @@ Goal of all requirements here:
 
 ## req-flow-002: Progress bar with step states
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The subtitle of a workflow shows one dot per step: white for
   the current step, green for done, red for a step with problems, dark grey
@@ -33,7 +33,7 @@ Goal of all requirements here:
 
 ## req-flow-003: Child workflows on top of a workflow
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A step can start another workflow on top of the running one;
   it has cancel (X) on its first step, confirm (check) on its last step and
@@ -48,7 +48,7 @@ Goal of all requirements here:
 
 ## req-flow-004: Independent undo and redo
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Undo and redo exist per widget or per navigation hierarchy,
   each with a history of its own
@@ -58,7 +58,7 @@ Goal of all requirements here:
 
 ## req-flow-005: Cancel discards the changes of a child workflow
 
-- Status: accepted
+- Status: done
 - Priority: should
 - Statement: Leaving a child workflow with cancel restores the state from
   before it was opened; confirm keeps the changes as one undo step of the
@@ -70,7 +70,7 @@ Goal of all requirements here:
 
 ## req-flow-006: A step can block going on
 
-- Status: accepted
+- Status: done
 - Priority: should
 - Statement: A step can disable the forward button until its input is
   complete, and says why when the user taps it anyway

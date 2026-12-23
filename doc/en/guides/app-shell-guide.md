@@ -9,8 +9,8 @@ found in the LICENSE file in the root of this package.
 # App Shell Guide
 
 How to build an app on the app shell, which rules it has to keep, and which
-packages the shell should become. The prototype in this repo follows every
-rule given here. The reasons are in the
+packages the shell consists of. The demo in this repo follows every rule given
+here. The reasons are in the
 [architecture](../../../pm/en/2026-Q4/architecture/architecture.md).
 
 ## Know the model
@@ -53,6 +53,9 @@ flowchart LR
 
 ## Build an app
 
+**Add the packages** `gg_shell`, `gg_shell_core` and a look, e.g.
+`gg_shell_shadcn`.
+
 **Create a module.** It is a class extending `AppModule` with a key and a
 `buildUiTree()`. `water_taps_module.dart` is the smallest example.
 
@@ -89,6 +92,13 @@ not in the tree is neither translated in one place nor read by the outside.
 **Register** views, actions and searches in the getters of the module, under
 short ids. Mounting makes them unique: `pause` becomes `plantings:pause`.
 
+**Bring your icons** with the getter `icons`. Their ids hold for the whole app
+and get no prefix on mounting, so put the name of the app in front, e.g.
+`waterTaps.droplet`. An id of the look can be replaced that way.
+
+**Bring kinds of controls** the look does not have with the getter `controls`:
+a check that says which values are allowed, and a builder that draws it.
+
 **Offer an action** by renting it for a slot or by a `Ui.trigger` on a page.
 The shell runs an action only where it is offered, and gives it the place
 that offers it.
@@ -101,6 +111,42 @@ give it an entry point of its own with `HostModule`.
 
 **Check it** with `UiCheck` in a test. It finds missing English texts,
 unknown actions, values nobody owns, and regions with the same name.
+`missingInLook` finds icons and controls the look cannot draw.
+
+**Run it** with `ShellApp(runtime: ShellRuntime(module), look: …)`.
+
+## Change how it looks
+
+- Give `ShadcnLook` a `ShadcnShellTheme` for other colors and another type.
+  Name only what differs. The theme can change while the app runs
+- Extend `ShadcnLook` and override `buildFrame` for a frame of your own. The
+  controls stay
+- Extend `ShellLook` for a look that shares nothing with it
+- Read colors and type in a view from `context.shellTheme`
+
+## Put a shell into another app
+
+- Use `ShellView` instead of `ShellApp`. It owns neither the address of the
+  platform nor the back button nor the window, and reports its position with
+  `onUriChange`
+- Give each shell a `ShellRuntime` of its own. With a common `parentScope`
+  give each another `scopeKey`, and with a common storage each another `name`
+- The escape key goes to the shell with the focus
+
+## Show what is behind a place
+
+- Give a dialog or a child workflow `showsBehind: true`. What is behind it
+  shows through and can be touched; places below it do not inherit that
+- Mind that only free areas let a touch through. Cards, buttons and lists
+  take it, and so does a view of your own that fills the page
+
+## Add a language
+
+- Give a text in any language: `text('Watering', de: 'Bewässerung', more:
+  {'zh': '浇水'})`
+- Give the shell its own words with `texts: ShellTexts({…})` of the
+  `ShellRuntime`. What is missing is shown in the next language of the user,
+  English at last
 
 ## Keep the rules
 
@@ -131,6 +177,7 @@ unknown actions, values nobody owns, and regions with the same name.
 - Name what you need from outside as an input. Never use the path of
   another app
 - Import nothing from another app but its module, and that only to mount it
+- Import the packages of the shell by their public API only
 
 `test/architecture_test.dart` fails when the import rules, the texts or the
 state rule are broken.
@@ -199,8 +246,9 @@ it back. No code is needed for that.
 
 - Create nodes with `addTo(scope)`. It sets the priority `realtime`. A node
   with the default priority waits for a tick, and the shell has none
-- Read the tree with `TreeSupply.addValue`, write to it with
-  `TreeSupply.addSink`, and hold changes back with `TreeSupply.addFilter`
+- Read app data with `UiSupplyChain.addValue`, write to it with
+  `UiSupplyChain.addSink`, and hold changes back with
+  `TreeSupplyChain.addFilter`
 - Never create a node per node of the tree. The garden planner of the prototype has
   113 nodes in the tree and 44 in the supply chain, 32 of which are the
   interface of the shell
@@ -236,37 +284,35 @@ Everything goes through the scope `shell`. `ShellRemote` shows how, and
 - Mind that the outside can answer the question itself. Leave `prompt.yes`
   out of the allowed actions when a person has to do it
 
-## Cut the packages
+## Know the packages
 
-The folders of `lib/src` are the packages to be. Their dependencies point
-one way already, and all but `navigation`, `app` and `widgets` run without
-Flutter.
+```mermaid
+flowchart BT
+  U[gg_tree_undo] --> C[gg_shell_core]
+  T[gg_tree_supply_chain] --> C
+  C --> S[gg_shell]
+  S --> H[gg_shell_shadcn]
+  H --> A[your app]
+```
 
-| Package          | Folders                                                    | Depends on                                       |
-| ---------------- | ---------------------------------------------------------- | ------------------------------------------------ |
-| `gg_undo`        | `undo`                                                     | `gg_tree`                                        |
-| `gg_tree_supply` | `tree_supply`                                              | `gg_tree`, `supply_chain`                        |
-| `gg_shell_core`  | `ui_tree`, `workflow`, `shell`, `search`, `supply`, `automation` | `gg_undo`, `gg_tree_supply`, `gg_tree_expressions` |
-| `gg_shell`       | `navigation`, `app`, `widgets`                             | `gg_shell_core`, `gg_router`, `supply_chain_flutter`, `shadcn_ui` |
-| `gg_shell_mcp`   | not built yet                                              | `gg_shell_core`                                  |
+| Package                | Holds                                                            | Flutter |
+| ---------------------- | ---------------------------------------------------------------- | ------- |
+| `gg_tree_undo`         | undo and redo of changes of a tree                               | no      |
+| `gg_tree_supply_chain` | the bridge between a tree and the supply chain                   | no      |
+| `gg_shell_core`        | schema of the UI tree, slots, actions, workflows, search, control from outside | no |
+| `gg_shell`             | modules and mounting, navigation, `ShellApp`, `ShellView`, the interface of a look | yes |
+| `gg_shell_shadcn`      | the look: frame, controls, tiles, theme, icon helpers            | yes     |
 
-The names are proposals. Extract them in this order:
+- Add code to the lowest package that can hold it. What needs no Flutter goes
+  to `gg_shell_core`, what draws goes to the look
+- Each package keeps the rules between its folders in its own
+  `test/architecture_test.dart`
+- An MCP server, a package `gg_shell_mcp` on `gg_shell_core` with the table
+  above and a channel to the app, is not built yet
 
-1. `gg_undo` and `gg_tree_supply`. They are small, know nothing of a shell
-   and are useful on their own. Before that, `tree_supply` has to take the
-   key `values` as a parameter; it is the only thing it takes from `ui_tree`
-2. `gg_shell_core`, with the schema of the UI tree as its public API
-3. `gg_shell`. Split off the look, i.e. `shell_header`, `shell_screen`,
-   `shell_theme`, `shell_icons` and `controls`, when a second design is
-   needed. Not earlier
-4. `gg_shell_mcp`, a server with the table above and a channel to the app
+## Know what is open
 
-What stays out of the packages: `apps`, with the inspector, the phone frame
-and the script in it.
-
-## Settle before the real shell
-
-The prototype leaves these open on purpose:
+The shell leaves these open on purpose:
 
 - **Saving app data.** Position and parameters are saved, `values` are not.
   The plantings need one file per outermost planting, without `route` and `live`
@@ -277,9 +323,6 @@ The prototype leaves these open on purpose:
 - **Unmounting.** An app that is mounted while the host runs is never taken
   out again: undoing "new watering plan" leaves its app for the taps and
   its scope behind. Mounting has to follow the tree in both directions
-- **Keys of the schema.** Only the eight core keys are constants. `undo`,
-  `onlyIf`, `onConfirm`, `control` and others are written out in nine
-  files, and the kinds of controls are switched on in three
 - **The language of the outside.** `outsideLanguage` is one node. Two
   remotes that read different languages change it for each other
 - **An input that is not connected.** It resolves to an input of the same
@@ -288,11 +331,11 @@ The prototype leaves these open on purpose:
   `shell.escape()` does, then go up
 - **`Navigator`.** There is none, so `showDialog` does not work. Popovers of
   `shadcn_ui` do
-- **Icons.** Flutter removes icons that are not named in the code. Every
-  icon has to be listed in `shell_icons.dart`
 
 ## Know the traps
 
+- Name an icon of a font where you register it, as `fontIcon(LucideIcons.x)`.
+  Flutter leaves out icons that are not named in the code
 - Call `usePathUrlStrategy()` before the binding is initialized, and keep
   one instance of the route parser. Otherwise a deep link gets lost at the
   start

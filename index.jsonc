@@ -9,13 +9,13 @@
   "name": "app_shell_prototype",
 
   // 1-2 sentence summary about this repo.
-  "summary": "Hybrid repo: project management and runnable Flutter prototype of an app shell whose surface is described by one tree and controlled through the supply chain.",
+  "summary": "Hybrid repo: project management of an app shell, and a runnable Flutter demo with neutral example apps on its packages.",
 
   // 1-3 bullet points: the problem space.
   "domain": [
     "project management: goals, requirements, architecture, ticket plans of the app shell (pm/)",
-    "app shell: rentable slots, parallel navigation regions, workflows and child workflows, undo per place, context help, multilingual texts and search, apps inside apps, control from outside",
-    "demo apps with a neutral example: garden planner, plant library, watering plans, water taps; architecture guideline for the app shell and its future packages",
+    "architecture guideline: how to build an app on the shell, its rules and packages",
+    "demo: garden planner, plant library, watering plans, water taps, inspector, script operating the app from outside",
   ],
 
   // The repos this one depends on and the repos depending on it.
@@ -24,12 +24,12 @@
     // "<repo-a>": "why / API"
     "uses": {
       "gg_json": "Json, the type of all data in the UI tree",
-      "gg_router": "GgRouteTreeNode.fromTree, GgRouteScheme, regions, GgRouteOutlet, GgRouterDelegate: navigation on the UI tree, URI, transitions",
-      "gg_tree": "Tree, inheritance, change listeners, insertChild: the UI tree with position and app data",
-      "gg_tree_expressions": "RuleBook, Resolver.annotateNode: what a place rents by its kind",
-      "gg_value": "GgValue: the search text as a parameter of the route",
-      "supply_chain": "Scope, NodeBluePrint: the interface to the outside, derived state, processing",
-      "supply_chain_flutter": "NodeNotifier: binds the slots of the shell to widgets",
+      "gg_shell": "AppModule, Mount, HostModule, ShellApp, ShellStorage",
+      "gg_shell_core": "Ui, UiCheck, Shell, ShellRemote",
+      "gg_shell_shadcn": "ShadcnLook, tiles, controls, icon helpers",
+      "gg_tree": "Tree: plantings and watering plans as nodes",
+      "gg_tree_supply_chain": "addTo: processing in the apps",
+      "supply_chain": "Scope, NodeBluePrint: step reports, simulated values",
     },
 
     // "<repo-b>": "why / API"

@@ -5,13 +5,8 @@
 // found in the LICENSE file in the root of this package.
 
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_tree/gg_tree.dart';
-
-import '../../shell/shell.dart';
-import '../../ui_tree/ui.dart';
-import '../../ui_tree/ui_node.dart';
-import '../../ui_tree/ui_text.dart';
-import '../../workflow/flow.dart';
 
 // #############################################################################
 /// A watering plan: a place with its own data and the workflow to create it
@@ -40,7 +35,7 @@ abstract final class WateringPlan {
     ),
     view: 'plan',
     undo: true,
-    tile: tile(icon: 'droplets', color: '60a5fa'),
+    tile: tile(icon: 'wateringPlans.droplets', color: '60a5fa'),
     values: {
       'setup': {
         'template': 'none',
@@ -66,7 +61,7 @@ abstract final class WateringPlan {
     // The workflow is named in the subtitle already
     rents: rent(crumb: false, toolbar: ['undo', 'redo']),
     tile: tile(
-      icon: 'slidersHorizontal',
+      icon: 'wateringPlans.slidersHorizontal',
       color: 'c4a7f7',
       summary: text(
         'Describe the garden',
@@ -531,7 +526,7 @@ abstract final class WateringPlan {
       ),
     },
     tile: tile(
-      icon: 'play',
+      icon: 'wateringPlans.play',
       color: 'f87171',
       summary: text(
         'Let the water run and watch',
@@ -598,7 +593,7 @@ abstract final class WateringPlan {
   // ...........................................................................
   /// Returns the number of visible steps that are done
   static int doneStepsOf(Tree<Json> plan) {
-    final flow = Flow(plan.childByPath('setup'));
+    final flow = UiFlow(plan.childByPath('setup'));
     return flow.steps.where((e) => flow.visited.contains(e.key)).length;
   }
 }

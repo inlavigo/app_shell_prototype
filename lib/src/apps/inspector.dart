@@ -6,15 +6,13 @@
 
 import 'package:flutter/widgets.dart';
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:supply_chain/supply_chain.dart' show Node;
 
 import 'watering_script.dart';
-import '../automation/shell_remote.dart';
-import '../shell/shell.dart';
-import '../ui_tree/ui_node.dart';
-import '../widgets/shell_scope.dart';
-import '../widgets/shell_theme.dart';
 
 // #############################################################################
 /// Makes visible what happens inside of the shell: the URI, the positions of
@@ -66,7 +64,8 @@ class _InspectorState extends State<Inspector> {
                   : 'Outside: may do everything',
             ),
           ),
-          if (_message.isNotEmpty) Text(_message, style: ShellTexts.small),
+          if (_message.isNotEmpty)
+            Text(_message, style: context.shellTheme.small),
         ],
       ),
       const SizedBox(height: 14),
@@ -159,7 +158,7 @@ class _Section extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title.toUpperCase(), style: ShellTexts.section),
+        Text(title.toUpperCase(), style: context.shellTheme.section),
         const SizedBox(height: 4),
         for (final MapEntry(:key, :value) in entries.entries)
           Row(
@@ -170,20 +169,21 @@ class _Section extends StatelessWidget {
                   width: 170,
                   child: Text(
                     key,
-                    style: _style.copyWith(color: ShellColors.muted),
+                    style: _styleOf(context)
+                        .copyWith(color: context.shellTheme.colors.muted),
                   ),
                 ),
-              Expanded(child: Text('$value', style: _style)),
+              Expanded(child: Text('$value', style: _styleOf(context))),
             ],
           ),
       ],
     ),
   );
 
-  static const _style = TextStyle(
+  static TextStyle _styleOf(BuildContext context) => TextStyle(
     fontFamily: 'packages/shadcn_ui/GeistMono',
     fontSize: 12,
     height: 1.5,
-    color: ShellColors.text,
+    color: context.shellTheme.colors.text,
   );
 }

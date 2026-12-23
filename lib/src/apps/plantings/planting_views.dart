@@ -8,16 +8,10 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 import 'package:gg_tree/gg_tree.dart';
-
-import '../../ui_tree/ui_node.dart';
-import '../../ui_tree/ui_value.dart';
-import '../../widgets/filtered_tiles.dart';
-import '../../widgets/controls.dart';
-import '../../widgets/place_page.dart';
-import '../../widgets/shell_icons.dart';
-import '../../widgets/shell_scope.dart';
-import '../../widgets/shell_theme.dart';
 
 // #############################################################################
 /// All plantings. The search of the shell filters them.
@@ -56,7 +50,7 @@ class PlantingEditorView extends StatelessWidget {
       Container(
         width: 1,
         margin: const EdgeInsets.symmetric(vertical: 10),
-        color: ShellColors.line,
+        color: context.shellTheme.colors.line,
       ),
       const Expanded(child: RegionOutlet('area')),
     ],
@@ -87,7 +81,7 @@ class _PlantingTree extends StatelessWidget {
                 Expanded(
                   child: Text(
                     context.text(UiNode(_region).label).toUpperCase(),
-                    style: ShellTexts.section,
+                    style: context.shellTheme.section,
                   ),
                 ),
                 ElementButton(place.childByPath('add')),
@@ -152,7 +146,7 @@ class _PlantingRow extends StatelessWidget {
           height: 29,
           padding: EdgeInsets.only(left: 10.0 + depth * 16, right: 8),
           decoration: BoxDecoration(
-            color: isActive ? ShellColors.raised : null,
+            color: isActive ? context.shellTheme.colors.raised : null,
             borderRadius: BorderRadius.circular(7),
           ),
           child: Row(
@@ -160,13 +154,14 @@ class _PlantingRow extends StatelessWidget {
               ShellIcon(
                 tile['icon'] as String,
                 size: 16,
-                color: colorOf(tile['color']),
+                color:
+                    colorOf(tile['color']) ?? context.shellTheme.colors.accent,
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   context.text(UiNode(planting).label),
-                  style: ShellTexts.row,
+                  style: context.shellTheme.row,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -258,14 +253,14 @@ class _MoistureMeterState extends State<_MoistureMeter> {
     borderRadius: BorderRadius.circular(3),
     child: Container(
       height: 6,
-      color: ShellColors.raised,
+      color: context.shellTheme.colors.raised,
       alignment: Alignment.centerLeft,
       child: ValueListenableBuilder(
         valueListenable: _moisture,
         builder: (context, moisture, _) => FractionallySizedBox(
           widthFactor: moisture,
           heightFactor: 1,
-          child: const ColoredBox(color: ShellColors.done),
+          child: ColoredBox(color: context.shellTheme.colors.done),
         ),
       ),
     ),

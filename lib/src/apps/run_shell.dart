@@ -8,13 +8,11 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'phone_frame.dart';
-import '../app/app_module.dart';
-import '../app/host_module.dart';
-import '../widgets/shell_app.dart';
-import '../app/shell_runtime.dart';
 
 // .............................................................................
 /// Starts an app in the shell
@@ -32,7 +30,9 @@ void runShell(AppModule module) {
       storage: PreferencesStorage(
         module is HostModule ? module.app.key : module.key,
       ),
-      frame: (context, screen) => PhoneFrame(child: screen),
+      look: const ShadcnLook(),
+      title: 'App Shell Prototype',
+      wrap: (context, screen) => PhoneFrame(child: screen),
     ),
   );
 }

@@ -6,25 +6,17 @@
 
 import 'dart:async';
 
-import 'package:app_shell_prototype/src/app/app_module.dart';
-import 'package:app_shell_prototype/src/widgets/shell_app.dart';
-import 'package:app_shell_prototype/src/app/shell_runtime.dart';
-import 'package:app_shell_prototype/src/apps/plantings/plantings_module.dart';
-import 'package:app_shell_prototype/src/app/host_module.dart';
 import 'package:app_shell_prototype/src/apps/garden/garden_module.dart';
+import 'package:app_shell_prototype/src/apps/plantings/plantings_module.dart';
 import 'package:app_shell_prototype/src/apps/watering_script.dart';
-import 'package:app_shell_prototype/src/automation/shell_remote.dart';
-import 'package:app_shell_prototype/src/shell/shell.dart';
-import 'package:app_shell_prototype/src/widgets/place_page.dart';
-import 'package:app_shell_prototype/src/widgets/shell_header.dart';
-import 'package:app_shell_prototype/src/widgets/shell_hint.dart';
-import 'package:app_shell_prototype/src/widgets/shell_icons.dart';
-import 'package:app_shell_prototype/src/widgets/shell_theme.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 
 void main() {
   late ShellRuntime runtime;
@@ -38,7 +30,9 @@ void main() {
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     runtime = ShellRuntime(module, languages: const ['en', 'de']);
-    await tester.pumpWidget(ShellApp(runtime: runtime));
+    await tester.pumpWidget(
+      ShellApp(look: const ShadcnLook(), runtime: runtime),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -178,7 +172,7 @@ void main() {
 
     // It is written as large as everything else
     final style = tester.widget<Text>(find.text(reason)).style!;
-    expect(style.fontSize, ShellTexts.row.fontSize);
+    expect(style.fontSize, const ShadcnShellTheme().row.fontSize);
 
     // A tap anywhere takes it away
     await tester.tapAt(const Offset(300, 300));
@@ -514,7 +508,7 @@ void main() {
           .widget<AnimatedOpacity>(
             find.ancestor(
               of: find.byWidgetPredicate(
-                (e) => e is ShellIcon && e.name == 'bot',
+                (e) => e is ShellIcon && e.id == 'bot',
               ),
               matching: find.byType(AnimatedOpacity),
             ),

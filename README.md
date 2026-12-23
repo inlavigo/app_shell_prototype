@@ -10,6 +10,7 @@ found in the LICENSE file in the root of this package.
 
 A prototype for an app shell: rentable header, footer and corner buttons,
 parallel navigation regions, workflows, context help and apps inside apps.
+The shell itself is in packages, this repo shows what can be built on them.
 
 The example it shows is the planner of a garden. It runs on the web, on
 macOS and on iOS. This repo is a hybrid: it holds the
@@ -66,10 +67,16 @@ script operate the app from outside.
 | ------------------------------------------- | -------------------------------------------------- |
 | an app is described                         | `lib/src/apps/water_taps/`, then `apps/plantings/` |
 | a workflow, a child workflow, a dialog      | `lib/src/apps/watering_plans/watering_plan.dart`   |
-| the slots are resolved                      | `lib/src/shell/slot_resolver.dart`                 |
-| the defaults for each kind of place         | `lib/src/ui_tree/ui_rules.dart`                    |
-| the tree is connected with the supply chain | `lib/src/tree_supply/tree_supply.dart`             |
-| the app is controlled from outside          | `lib/src/automation/`, `apps/watering_script.dart` |
+| an app starts, and saves its position       | `lib/src/apps/run_shell.dart`                      |
+| the app is controlled from outside          | `lib/src/apps/watering_script.dart`                |
+
+| The shell itself                                 | Package                |
+| ------------------------------------------------ | ---------------------- |
+| undo and redo of changes of a tree               | `gg_tree_undo`         |
+| the tree is connected with the supply chain      | `gg_tree_supply_chain` |
+| UI tree, slots, workflows, search, remote control | `gg_shell_core`       |
+| modules, navigation, the shell as app or view    | `gg_shell`             |
+| frame, controls, theme                           | `gg_shell_shadcn`      |
 
 ## Limitations
 
@@ -82,7 +89,7 @@ script operate the app from outside.
 ## Documentation
 
 - [App shell guide](doc/en/guides/app-shell-guide.md): how to build an app on
-  the shell, its rules, and the packages it should become
+  the shell, its rules, and its packages
 - [Architecture](pm/en/2026-Q4/architecture/architecture.md)
 - [Goal](pm/en/2026-Q4/goals/app-shell-architecture.md) and requirements:
   [shell](pm/en/2026-Q4/requirements/shell.md),
@@ -90,9 +97,10 @@ script operate the app from outside.
   [workflow](pm/en/2026-Q4/requirements/workflow.md),
   [ui-tree](pm/en/2026-Q4/requirements/ui-tree.md),
   [integration](pm/en/2026-Q4/requirements/integration.md),
-  [automation](pm/en/2026-Q4/requirements/automation.md)
-- [Ticket](pm/en/2026-Q4/tickets/2026-12-23-build-app-shell-prototype.md) and
-  [blog post](pm/en/2026-Q4/blog/2026-12-23-build-the-app-shell-prototype.md)
+  [automation](pm/en/2026-Q4/requirements/automation.md),
+  [packages](pm/en/2026-Q4/requirements/packages.md)
+- Tickets: [build the prototype](pm/en/2026-Q4/tickets/2026-12-23-build-app-shell-prototype.md),
+  [cut it into packages](pm/en/2026-Q4/tickets/001-cut-the-app-shell-into-packages.md)
 
 ## License
 

@@ -5,17 +5,14 @@
 // found in the LICENSE file in the root of this package.
 
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 import 'package:gg_tree/gg_tree.dart';
+import 'package:gg_tree_supply_chain/gg_tree_supply_chain.dart';
+import 'package:shadcn_ui/shadcn_ui.dart' show LucideIcons;
 import 'package:supply_chain/supply_chain.dart';
 
-import '../../tree_supply/realtime.dart';
-import '../../app/app_module.dart';
-import '../../shell/shell_action.dart';
-import '../../tree_supply/tree_supply.dart';
-import '../../ui_tree/ui.dart';
-import '../../ui_tree/ui_node.dart';
-import '../../ui_tree/ui_text.dart';
-import '../../ui_tree/ui_value.dart';
 import '../example_taps.dart';
 import 'editor_areas.dart';
 import 'planting_data.dart';
@@ -57,7 +54,7 @@ class PlantingsModule extends AppModule {
     view: 'library',
     texts: {'list': text('Plantings', de: 'Pflanzungen', fr: 'Plantations')},
     tile: tile(
-      icon: 'sprout',
+      icon: 'plantings.sprout',
       color: 'c4a7f7',
       summary: text(
         'Everything that grows in your garden',
@@ -66,7 +63,7 @@ class PlantingsModule extends AppModule {
       ),
     ),
     rents: rent(
-      icon: 'sprout',
+      icon: 'plantings.sprout',
       search: 'filter',
       searchHint: text(
         'Filter the plantings',
@@ -112,7 +109,7 @@ class PlantingsModule extends AppModule {
         // Going back must not lead through every planting that was tapped
         keepsHistory: false,
         rents: rent(
-          icon: 'sprout',
+          icon: 'plantings.sprout',
           title: '{label}',
           subtitle: '{collection}',
           toolbar: ['pause', 'half', 'undo', 'redo'],
@@ -126,6 +123,30 @@ class PlantingsModule extends AppModule {
       ),
     ],
   );
+
+  // ...........................................................................
+  @override
+  Map<String, ShellIconBuilder> get icons => {
+    'plantings.arrowDown': fontIcon(LucideIcons.arrowDown),
+    'plantings.arrowUp': fontIcon(LucideIcons.arrowUp),
+    'plantings.cherry': fontIcon(LucideIcons.cherry),
+    'plantings.droplets': fontIcon(LucideIcons.droplets),
+    'plantings.flower2': fontIcon(LucideIcons.flower2),
+    'plantings.grid3x3': fontIcon(LucideIcons.grid3x3),
+    'plantings.layers': fontIcon(LucideIcons.layers),
+    'plantings.leaf': fontIcon(LucideIcons.leaf),
+    'plantings.listTree': fontIcon(LucideIcons.listTree),
+    'plantings.pause': fontIcon(LucideIcons.pause),
+    'plantings.plus': fontIcon(LucideIcons.plus),
+    'plantings.shoppingBasket': fontIcon(LucideIcons.shoppingBasket),
+    'plantings.shovel': fontIcon(LucideIcons.shovel),
+    'plantings.slidersHorizontal': fontIcon(LucideIcons.slidersHorizontal),
+    'plantings.slidersVertical': fontIcon(LucideIcons.slidersVertical),
+    'plantings.sprout': fontIcon(LucideIcons.sprout),
+    'plantings.trash2': fontIcon(LucideIcons.trash2),
+    'plantings.trees': fontIcon(LucideIcons.trees),
+    'plantings.half': textIcon('½'),
+  };
 
   // ...........................................................................
   @override
@@ -146,17 +167,16 @@ class PlantingsModule extends AppModule {
   Map<String, ShellAction> get actions => {
     'pause': _switch(
       'pause',
-      icon: 'pause',
+      icon: 'plantings.pause',
       label: text(
         'Pause the watering',
         de: 'Gießen pausieren',
         fr: 'Suspendre l’arrosage',
       ),
     ),
-    // An icon may also be a short text
     'half': _switch(
       'half',
-      icon: '½',
+      icon: 'plantings.half',
       label: text(
         'Half the water',
         de: 'Halbe Wassermenge',
@@ -164,7 +184,7 @@ class PlantingsModule extends AppModule {
       ),
     ),
     'addPlanting': _forPlanting(
-      icon: 'plus',
+      icon: 'plantings.plus',
       label: text(
         'Add a planting',
         de: 'Pflanzung hinzufügen',
@@ -174,7 +194,7 @@ class PlantingsModule extends AppModule {
     ),
     'moveUp': _move(
       -1,
-      icon: 'arrowUp',
+      icon: 'plantings.arrowUp',
       label: text('Move up', de: 'Nach oben', fr: 'Monter'),
       reason: text(
         'The planting is the first one already.',
@@ -184,7 +204,7 @@ class PlantingsModule extends AppModule {
     ),
     'moveDown': _move(
       1,
-      icon: 'arrowDown',
+      icon: 'plantings.arrowDown',
       label: text('Move down', de: 'Nach unten', fr: 'Descendre'),
       reason: text(
         'The planting is the last one already.',
@@ -193,7 +213,7 @@ class PlantingsModule extends AppModule {
       ),
     ),
     'removePlanting': _forPlanting(
-      icon: 'trash2',
+      icon: 'plantings.trash2',
       label: text(
         'Remove the planting',
         de: 'Pflanzung entfernen',
@@ -309,7 +329,7 @@ class PlantingsModule extends AppModule {
     final planting = Ui.item(
       'row$number',
       label: text('Row $number', de: 'Reihe $number', fr: 'Rang $number'),
-      tile: tile(icon: 'sprout', color: '60a5fa'),
+      tile: tile(icon: 'plantings.sprout', color: '60a5fa'),
     );
     context.shell
       ..edit(() => parent.addChildren([planting]))
@@ -333,7 +353,7 @@ class PlantingsModule extends AppModule {
     final vegetables = app.node.childByPath('editor/planting/vegetables');
 
     // Tree -> supply chain: the valve, which is inherited from the herb bed
-    TreeSupply.addValue<int>(
+    UiSupplyChain.addValue<int>(
       scope: app.scope,
       key: 'basilValve',
       node: basil,
@@ -354,7 +374,7 @@ class PlantingsModule extends AppModule {
       key: 'weatherStation',
       initialProduct: null,
     ).addTo(app.scope);
-    TreeSupply.addSink(
+    UiSupplyChain.addSink(
       scope: app.scope,
       key: 'amountSink',
       supplier: 'weatherStation',

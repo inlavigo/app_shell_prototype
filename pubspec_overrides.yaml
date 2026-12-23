@@ -6,3 +6,13 @@
 dependency_overrides:
   gg_router:
     path: ../gg_router
+  gg_shell:
+    path: ../gg_shell
+  gg_shell_core:
+    path: ../gg_shell_core
+  gg_shell_shadcn:
+    path: ../gg_shell_shadcn
+  gg_tree_supply_chain:
+    path: ../gg_tree_supply_chain
+  gg_tree_undo:
+    path: ../gg_tree_undo
