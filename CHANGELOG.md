@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 - 2026-12-23
+
+### Changed
+
+- Plan own pages and reopening of regions
+
 ## 0.2.0 - 2026-12-23
 
 ### Added
