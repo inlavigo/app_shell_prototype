@@ -94,152 +94,8 @@
       "package": "dna_ggsuite",
       "ecosystem": "pub",
       "resolvedVersion": "3.0.0",
-      "via": "gg-json",
+      "via": null,
       "hash": "0x309b9f27627022e1"
-    },
-    {
-      "name": "gg-json",
-      "package": "gg_json",
-      "ecosystem": "pub",
-      "resolvedVersion": "4.3.0",
-      "via": null,
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-capture-print",
-      "package": "gg_capture_print",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.2.1",
-      "via": "gg-once-per-cycle",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-once-per-cycle",
-      "package": "gg_once_per_cycle",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.5.0",
-      "via": "gg-router",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-easy-widget-test",
-      "package": "gg_easy_widget_test",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.4.0",
-      "via": "gg-router",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-router",
-      "package": "gg_router",
-      "ecosystem": "pub",
-      "resolvedVersion": "3.4.0",
-      "via": null,
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-golden",
-      "package": "gg_golden",
-      "ecosystem": "pub",
-      "resolvedVersion": "3.3.0",
-      "via": "gg-tree",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-test-matchers",
-      "package": "gg_test_matchers",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.3.0",
-      "via": "gg-tree",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-tree",
-      "package": "gg_tree",
-      "ecosystem": "pub",
-      "resolvedVersion": "2.8.0",
-      "via": null,
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-tree-expressions",
-      "package": "gg_tree_expressions",
-      "ecosystem": "pub",
-      "resolvedVersion": "2.2.0",
-      "via": null,
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-value",
-      "package": "gg_value",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.8.0",
-      "via": null,
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-fake-stopwatch",
-      "package": "gg_fake_stopwatch",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.4.0",
-      "via": "supply-chain",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-fake-timer",
-      "package": "gg_fake_timer",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.2.0",
-      "via": "supply-chain",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-is-github",
-      "package": "gg_is_github",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.2.4",
-      "via": "supply-chain",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-log",
-      "package": "gg_log",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.2.0",
-      "via": "supply-chain",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "gg-list",
-      "package": "gg_list",
-      "ecosystem": "pub",
-      "resolvedVersion": "2.2.0",
-      "via": "gg-cache",
-      "hash": "0x00000000811c9dc5"
-    },
-    {
-      "name": "gg-cache",
-      "package": "gg_cache",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.2.0",
-      "via": "supply-chain",
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "supply-chain",
-      "package": "supply_chain",
-      "ecosystem": "pub",
-      "resolvedVersion": "5.7.0",
-      "via": null,
-      "hash": "0x32b3537fa5495175"
-    },
-    {
-      "name": "supply-chain-flutter",
-      "package": "supply_chain_flutter",
-      "ecosystem": "pub",
-      "resolvedVersion": "1.3.0",
-      "via": null,
-      "hash": "0x32b3537fa5495175"
     },
     {
       "name": "dna-plan",
@@ -265,7 +121,7 @@
   },
   "baseVersion": "1.19.0",
   "baseHash": "0x6883da335b415f9d",
-  "configHash": "0xa8aff10cf4f55161",
+  "configHash": "0x6e45ec7854cb025a",
   "gitignoreHash": "0x3b9595186aa50679",
   "instances": [
     {
@@ -803,10 +659,6 @@
     {
       "path": "doc/fa/templates/readme-template.md",
       "hash": "0xbe644f8fb22a64f3"
-    },
-    {
-      "path": "doc/hello_world.md",
-      "hash": "0x0903f7fc5224f6f1"
     },
     {
       "path": "scripts/check-readme.js",
