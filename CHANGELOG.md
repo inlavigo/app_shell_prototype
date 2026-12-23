@@ -5,10 +5,8 @@
 ### Changed
 
 - Run the demo on the packages of the app shell
+- Set the ticket for own pages of regions to done
 
-Move the shell into five packages and keep the demo
-Plan the cut, update the guide and the architecture
-Repair the DNA layers
 ## 0.2.1 - 2026-12-23
 
 ### Changed
