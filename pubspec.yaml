@@ -1,6 +1,6 @@
 name: app_shell_prototype
 description: "A prototype for an app shell: rentable header, footer and corner buttons, parallel navigation regions, workflows, context help and apps inside apps."
-publish_to: "none"
+publish_to: none
 version: 0.1.0
 repository: https://github.com/inlavigo/app_shell_prototype
 
@@ -14,8 +14,8 @@ dependencies:
   flutter_web_plugins:
     sdk: flutter
   gg_json: ^4.3.0
-  gg_router: ^3.4.0
-  gg_tree: ^2.8.0
+  gg_router: ^4.0.0
+  gg_tree: ^2.9.0
   gg_tree_expressions: ^2.2.0
   gg_value: ^1.8.0
   material_ui: ^1.11.0
