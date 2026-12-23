@@ -9,4 +9,4 @@
 // coverage:ignore-file
 
 /// The version of the `app_shell_prototype` package.
-const String appShellPrototypeVersion = '0.1.0';
+const String appShellPrototypeVersion = '0.2.0';
