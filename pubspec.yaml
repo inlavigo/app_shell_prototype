@@ -1,7 +1,7 @@
 name: app_shell_prototype
 description: "A prototype for an app shell: rentable header, footer and corner buttons, parallel navigation regions, workflows, context help and apps inside apps."
 publish_to: none
-version: 0.2.1
+version: 0.3.0
 repository: https://github.com/inlavigo/app_shell_prototype
 
 environment:
