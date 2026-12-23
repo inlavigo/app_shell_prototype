@@ -384,10 +384,9 @@ packages:
   gg_router:
     dependency: "direct main"
     description:
-      name: gg_router
-      sha256: "96706a974d5b8edf709c2b87b3282d53c875c4617e3381d587c8d07cc712d553"
-      url: "https://pub.dev"
-    source: hosted
+      path: "../gg_router"
+      relative: true
+    source: path
     version: "4.0.0"
   gg_tree:
     dependency: "direct main"
