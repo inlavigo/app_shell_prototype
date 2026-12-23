@@ -16,7 +16,7 @@ Both are added to `gg_router`. The gg ticket is `region_own_page_and_reopen`.
 
 | Field | Value |
 | ---: | --- |
-| Status: | In progress |
+| Status: | Review |
 | Lead: | Gabriel |
 | Estimate: | open |
 | Source: | Gabriel, 2026-12-23 |

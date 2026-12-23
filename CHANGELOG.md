@@ -6,9 +6,6 @@
 
 - Plan own pages and reopening of regions
 
-Add the ticket file 001
-Co-Authored-By: Claude Opus 5.6 [noreply@anthropic.com](mailto:noreply@anthropic.com)
-
 ## 0.2.0 - 2026-12-23
 
 ### Added
