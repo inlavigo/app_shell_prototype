@@ -1,8 +1,8 @@
 # build_app_shell_prototype: Build a prototype for a new app shell
 
-| Field  | Value                                                     |
-| ------ | --------------------------------------------------------- |
-| Status | review: built and committed on 2026-12-23, not pushed yet |
+| Field  | Value                                            |
+| ------ | ------------------------------------------------ |
+| Status | review: pushed on 2026-12-23, pull requests open |
 
 ## Goal
 

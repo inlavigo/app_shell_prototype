@@ -7,9 +7,6 @@
 - Add the app shell guide and complete the prototype
 - Add the MIT license
 
-Add the LICENSE file the README and the file headers refer to
-Name the license in the README
-
 ### Changed
 
 - Plan the app shell and scaffold the prototype
@@ -18,3 +15,4 @@ Name the license in the README
 - Fix what a review of the prototype has found
 - Show hints in a speech bubble with an arrow
 - Lighten the hint bubble and follow a skipped step
+- Set the status of the ticket to pushed
