@@ -14,7 +14,7 @@ dependencies:
   flutter_web_plugins:
     sdk: flutter
   gg_json: ^4.3.0
-  gg_router: ^4.0.0
+  gg_router: ^4.1.0
   gg_tree: ^2.9.0
   gg_tree_expressions: ^2.2.0
   gg_value: ^1.8.0
