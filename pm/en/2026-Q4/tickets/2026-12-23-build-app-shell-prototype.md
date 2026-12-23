@@ -238,4 +238,4 @@ Not met, although a requirement asks for it:
 - Connect the back button of Android
 - Build the MCP server and its channel to the app
 - Move the folders into packages: done with ticket
-  [001](001-cut-the-app-shell-into-packages.md)
+  [002](002-cut-the-app-shell-into-packages.md)

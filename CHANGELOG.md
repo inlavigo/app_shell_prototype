@@ -9,6 +9,11 @@
 Move the shell into five packages and keep the demo
 Plan the cut, update the guide and the architecture
 Repair the DNA layers
+## 0.2.1 - 2026-12-23
+
+### Changed
+
+- Plan own pages and reopening of regions
 
 ## 0.2.0 - 2026-12-23
 

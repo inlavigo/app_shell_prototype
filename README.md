@@ -100,7 +100,7 @@ script operate the app from outside.
   [automation](pm/en/2026-Q4/requirements/automation.md),
   [packages](pm/en/2026-Q4/requirements/packages.md)
 - Tickets: [build the prototype](pm/en/2026-Q4/tickets/2026-12-23-build-app-shell-prototype.md),
-  [cut it into packages](pm/en/2026-Q4/tickets/001-cut-the-app-shell-into-packages.md)
+  [cut it into packages](pm/en/2026-Q4/tickets/002-cut-the-app-shell-into-packages.md)
 
 ## License
 

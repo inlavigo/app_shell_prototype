@@ -639,7 +639,7 @@ the bridge; nobody builds a second tree by hand.
 ## Packages
 
 Since the ticket
-[001](../tickets/001-cut-the-app-shell-into-packages.md) the shell consists of
+[002](../tickets/002-cut-the-app-shell-into-packages.md) the shell consists of
 five packages. The dependencies point one way:
 
 ```text

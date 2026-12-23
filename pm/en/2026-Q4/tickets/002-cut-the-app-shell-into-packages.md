@@ -1,4 +1,4 @@
-# 001: Cut the app shell into packages, so that other apps can run on it
+# 002: Cut the app shell into packages, so that other apps can run on it
 
 ## Task
 
