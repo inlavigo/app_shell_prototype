@@ -8,7 +8,7 @@ Goal of all requirements here:
 
 ## req-tree-001: One tree holds the UI information
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A `gg_tree` holds all information the shell needs per place:
   what each button does, how it looks and whether it is shown, icon, title,
@@ -19,7 +19,7 @@ Goal of all requirements here:
 
 ## req-tree-002: Values are inherited down the tree
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A place that sets nothing for a slot gets the value of the
   nearest level above, and can override single slots
@@ -30,7 +30,7 @@ Goal of all requirements here:
 
 ## req-tree-003: Context help on entering a place
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Entering a place shows its help text automatically
 - Why: stated by Gabriel on 2026-12-23
@@ -38,7 +38,7 @@ Goal of all requirements here:
 
 ## req-tree-004: Help follows the element the user touches
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Tapping an element, or moving the mouse over it, switches the
   help to that element, so the app can be explored
@@ -51,7 +51,7 @@ Goal of all requirements here:
 
 ## req-tree-005: All texts in several languages
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Every text of the tree is stored in several languages, English
   always among them as the fallback
@@ -62,7 +62,7 @@ Goal of all requirements here:
 
 ## req-tree-006: The tree knows its languages
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The tree says which languages it holds, and the user has an
   ordered list of two or three of them
@@ -71,7 +71,7 @@ Goal of all requirements here:
 
 ## req-tree-007: Search in all languages of the user
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A search finds places and elements by their texts in the
   user's first, second and third language, and opens the hit

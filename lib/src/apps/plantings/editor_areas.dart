@@ -5,10 +5,8 @@
 // found in the LICENSE file in the root of this package.
 
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_tree/gg_tree.dart';
-
-import '../../ui_tree/ui.dart';
-import '../../ui_tree/ui_text.dart';
 
 // .............................................................................
 /// The areas a planting is edited in. All values belong to the planting chosen
@@ -38,7 +36,7 @@ List<Tree<Json>> editorAreas() => [
       fr: 'Comment la plantation est affichée sur le plan du jardin.',
     ),
     tile: tile(
-      icon: 'slidersHorizontal',
+      icon: 'plantings.slidersHorizontal',
       color: '94a3b8',
       summary: text(
         'Collection · color',
@@ -98,7 +96,7 @@ List<Tree<Json>> editorAreas() => [
           'de la plantation au-dessus.',
     ),
     tile: tile(
-      icon: 'droplets',
+      icon: 'plantings.droplets',
       color: '38bdf8',
       summary: text(
         'Tap and valve',
@@ -142,7 +140,7 @@ List<Tree<Json>> editorAreas() => [
       fr: 'À quelle distance les plantes sont les unes des autres.',
     ),
     tile: tile(
-      icon: 'grid3x3',
+      icon: 'plantings.grid3x3',
       color: 'c4a7f7',
       summary: text(
         'Plants per row',
@@ -184,7 +182,7 @@ List<Tree<Json>> editorAreas() => [
           'et celles en dessous.',
     ),
     tile: tile(
-      icon: 'shovel',
+      icon: 'plantings.shovel',
       color: 'fbbf24',
       summary: text(
         'Mulch and neighbours',
@@ -232,7 +230,7 @@ List<Tree<Json>> editorAreas() => [
       fr: 'Ce qui se passe quand les plantes sont mûres.',
     ),
     tile: tile(
-      icon: 'shoppingBasket',
+      icon: 'plantings.shoppingBasket',
       color: 'c4a7f7',
       summary: text(
         'At once or bit by bit',
@@ -283,7 +281,7 @@ List<Tree<Json>> editorAreas() => [
     ),
     view: 'watering',
     tile: tile(
-      icon: 'slidersVertical',
+      icon: 'plantings.slidersVertical',
       color: '38bdf8',
       summary: text(
         'Amount · time',
@@ -335,7 +333,7 @@ List<Tree<Json>> editorAreas() => [
       fr: 'Dans quoi poussent les plantes.',
     ),
     tile: tile(
-      icon: 'layers',
+      icon: 'plantings.layers',
       color: '60a5fa',
       summary: text(
         'Bed, raised bed or pot',
@@ -377,7 +375,7 @@ List<Tree<Json>> editorAreas() => [
           'avec toutes celles qu’elle contient.',
     ),
     tile: tile(
-      icon: 'listTree',
+      icon: 'plantings.listTree',
       color: '5eead4',
       summary: text(
         'Order and remove',

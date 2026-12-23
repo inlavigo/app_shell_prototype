@@ -5,11 +5,12 @@
 // found in the LICENSE file in the root of this package.
 
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 import 'package:gg_tree/gg_tree.dart';
+import 'package:shadcn_ui/shadcn_ui.dart' show LucideIcons;
 
-import '../../app/app_module.dart';
-import '../../ui_tree/ui.dart';
-import '../../ui_tree/ui_text.dart';
 import '../example_taps.dart';
 
 // #############################################################################
@@ -44,7 +45,7 @@ class WaterTapsModule extends AppModule {
     // Without a widget of its own, the elements are listed
     view: 'elements',
     tile: tile(
-      icon: 'droplets',
+      icon: 'waterTaps.droplets',
       color: '38bdf8',
       summary: text(
         'Where the water comes from',
@@ -53,6 +54,12 @@ class WaterTapsModule extends AppModule {
       ),
     ),
   )..data['elementsFrom'] = ['>taps'];
+
+  // ...........................................................................
+  @override
+  Map<String, ShellIconBuilder> get icons => {
+    'waterTaps.droplets': fontIcon(LucideIcons.droplets),
+  };
 
   // ...........................................................................
   @override

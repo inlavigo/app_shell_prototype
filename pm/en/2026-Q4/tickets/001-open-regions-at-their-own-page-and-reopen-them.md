@@ -16,7 +16,7 @@ Both are added to `gg_router`. The gg ticket is `region_own_page_and_reopen`.
 
 | Field | Value |
 | ---: | --- |
-| Status: | Review |
+| Status: | Done |
 | Lead: | Gabriel |
 | Estimate: | open |
 | Source: | Gabriel, 2026-12-23 |
@@ -130,7 +130,7 @@ Each is proven by a test in `gg_router` written before the change.
 - [x] Extend the saved state
 - [x] Describe it in the README section on regions and in `CHANGELOG.md`,
       check `index.jsonc`
-- [ ] Commit, push and review with gg; Gabriel publishes
+- [x] Commit, push and review with gg; Gabriel publishes
 
 ## Affected repos
 

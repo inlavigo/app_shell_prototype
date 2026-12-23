@@ -5,17 +5,14 @@
 // found in the LICENSE file in the root of this package.
 
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 import 'package:gg_tree/gg_tree.dart';
+import 'package:gg_tree_supply_chain/gg_tree_supply_chain.dart';
+import 'package:shadcn_ui/shadcn_ui.dart' show LucideIcons;
 import 'package:supply_chain/supply_chain.dart';
 
-import '../../tree_supply/realtime.dart';
-import '../../app/app_module.dart';
-import '../../shell/shell.dart';
-import '../../shell/shell_action.dart';
-import '../../tree_supply/tree_supply.dart';
-import '../../ui_tree/ui.dart';
-import '../../ui_tree/ui_node.dart';
-import '../../ui_tree/ui_text.dart';
 import '../example_taps.dart';
 import '../water_taps/water_taps_module.dart';
 import 'watering_plan.dart';
@@ -63,7 +60,7 @@ class WateringPlansModule extends AppModule {
       ),
     },
     tile: tile(
-      icon: 'droplets',
+      icon: 'wateringPlans.droplets',
       color: '60a5fa',
       summary: text(
         'Who gets water, and when',
@@ -72,7 +69,7 @@ class WateringPlansModule extends AppModule {
       ),
     ),
     rents: rent(
-      icon: 'droplets',
+      icon: 'wateringPlans.droplets',
       toolbar: ['addPlan'],
       search: 'filter',
       searchHint: text(
@@ -94,6 +91,17 @@ class WateringPlansModule extends AppModule {
       ),
     ],
   );
+
+  // ...........................................................................
+  @override
+  Map<String, ShellIconBuilder> get icons => {
+    'wateringPlans.droplet': fontIcon(LucideIcons.droplet),
+    'wateringPlans.droplets': fontIcon(LucideIcons.droplets),
+    'wateringPlans.play': fontIcon(LucideIcons.play),
+    'wateringPlans.plus': fontIcon(LucideIcons.plus),
+    'wateringPlans.slidersHorizontal': fontIcon(LucideIcons.slidersHorizontal),
+    'wateringPlans.trash2': fontIcon(LucideIcons.trash2),
+  };
 
   // ...........................................................................
   @override
@@ -121,10 +129,10 @@ class WateringPlansModule extends AppModule {
     _apps[app.node] = app;
     app.node.addListener(_onChange);
 
-    TreeSupply.addFilter(
+    TreeSupplyChain.addFilter(
       scope: app.scope,
       key: 'planChanges',
-      matches: TreeSupply.below(app.node),
+      matches: TreeSupplyChain.below(app.node),
     );
 
     // One node knows the status of all steps of all watering plans
@@ -174,7 +182,7 @@ class WateringPlansModule extends AppModule {
   @override
   Map<String, ShellAction> get actions => {
     'addPlan': ShellAction(
-      icon: 'plus',
+      icon: 'wateringPlans.plus',
       label: text(
         'New watering plan',
         de: 'Neuer Bewässerungsplan',
@@ -183,7 +191,7 @@ class WateringPlansModule extends AppModule {
       run: _addPlan,
     ),
     'startValve': ShellAction(
-      icon: 'plus',
+      icon: 'wateringPlans.plus',
       label: text(
         'Add a valve',
         de: 'Ventil hinzufügen',
@@ -193,7 +201,7 @@ class WateringPlansModule extends AppModule {
     ),
     // Run by the shell whenever the child workflow opens, also by a link
     'prepareValve': ShellAction(
-      icon: 'plus',
+      icon: 'wateringPlans.plus',
       label: text(
         'Add a valve',
         de: 'Ventil hinzufügen',
@@ -211,7 +219,7 @@ class WateringPlansModule extends AppModule {
       run: _finishValve,
     ),
     'removeValve': ShellAction(
-      icon: 'trash2',
+      icon: 'wateringPlans.trash2',
       label: text('Remove', de: 'Entfernen', fr: 'Supprimer'),
       confirmation: text(
         'Remove this valve?',
@@ -227,12 +235,12 @@ class WateringPlansModule extends AppModule {
       },
     ),
     'openTaps': ShellAction(
-      icon: 'droplet',
+      icon: 'wateringPlans.droplet',
       label: text('Water taps', de: 'Wasserhähne', fr: 'Robinets'),
       run: (c) => c.shell.navigation.open(c.place.childByPath('waterTaps')),
     ),
     'startTest': ShellAction(
-      icon: 'play',
+      icon: 'wateringPlans.play',
       label: text(
         'Start a test run',
         de: 'Probelauf starten',

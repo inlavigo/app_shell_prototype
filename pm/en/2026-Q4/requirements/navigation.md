@@ -7,7 +7,7 @@ Goal of all requirements here:
 
 ## req-nav-001: Several independent navigation hierarchies
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Any number of navigation hierarchies exist side by side, and
   the user moves in each of them without changing the others
@@ -20,7 +20,7 @@ Goal of all requirements here:
 
 ## req-nav-002: Views see all hierarchies
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A view can read the position of every hierarchy and shows
   itself by their combination
@@ -30,7 +30,7 @@ Goal of all requirements here:
 
 ## req-nav-003: The whole navigation state is in the URL
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The URL holds the position of all active hierarchies, and
   opening the URL restores exactly that state
@@ -41,7 +41,7 @@ Goal of all requirements here:
 
 ## req-nav-004: Animated transitions by kind of navigation
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A transition is animated by its kind: steps of a flow slide
   horizontally in the direction of travel, overlays and child workflows slide
@@ -56,7 +56,7 @@ Goal of all requirements here:
 
 ## req-nav-005: Overlays keep the route below
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: An overlay hierarchy covers the content while the position of
   the hierarchies below stays as it is
@@ -65,7 +65,7 @@ Goal of all requirements here:
 
 ## req-nav-006: Navigation is built on gg_router
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Routing, URL handling and deep links use `gg_router`; what it
   lacks is named as a gap instead of being built around it silently
@@ -74,7 +74,7 @@ Goal of all requirements here:
 
 ## req-nav-007: The navigation state survives a restart
 
-- Status: accepted
+- Status: done
 - Priority: could
 - Statement: After a restart without a deep link the app opens where the
   user left it

@@ -5,8 +5,7 @@
 // found in the LICENSE file in the root of this package.
 
 import 'package:gg_json/gg_json.dart';
-
-import '../automation/shell_remote.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
 
 // #############################################################################
 /// Creates a watering plan with a valve, the way an agent would do it.

@@ -536,8 +536,8 @@ control shows the effective value, writing sets it at the node, removing it
 brings the inherited value back. "Inherited from Herb Bed" comes from the
 lookup that returns the origin with the value.
 
-The bridge is built as a folder of the prototype first and becomes a
-package of its own once its interface is proven. Confirmed by Gabriel on
+The bridge was built as a folder of the prototype first and is the package
+`gg_tree_supply_chain` since its interface is proven. Confirmed by Gabriel on
 2026-12-23, as are undo by recorded changes and keeping what only flows
 out of the tree.
 
@@ -610,16 +610,16 @@ What each library is the home for, and what this ticket changes in it.
 | Page switching with transitions       | `gg_router`            | new: `GgRouteOutlet`, takes pages, direction and layers from the tree |
 | Overlay above a routed shell          | `gg_router`            | new: a region that is a layer; `GgPopoverRoute` stays for apps without a tree |
 | Defaults by kind, variants by context | `gg_tree_expressions`  | none; used as it is                                      |
-| Texts in several languages, search    | new, on `gg_tree`      | built in the prototype: `ui_tree`, `search`              |
+| Texts in several languages, search    | new, on `gg_tree`      | `gg_shell_core`: `ui_tree`, `search`                     |
 | Derived shell state, outside API      | `supply_chain`         | none; used as it is                                      |
 | Binding nodes to widgets              | `supply_chain_flutter` | none; `NodeNotifier` is used without the tick driver     |
-| Undo as recorded changes of a subtree | new, on `gg_tree`      | built in the prototype: `undo`                           |
-| Bridge tree ↔ supply chain            | new, on both           | built in the prototype: `tree_supply`                    |
-| Slots, actions, live rents, resolver     | new package            | built in the prototype: `shell`                          |
-| Workflow, dialog, step states         | new package            | built in the prototype: `workflow`                       |
-| Chrome widgets                        | new package            | built in the prototype: `widgets`                        |
-| Controls bound to elements            | new package            | built in the prototype: `widgets`                        |
-| Screen document, commands, answers    | new package            | built in the prototype: `supply`                         |
+| Undo as recorded changes of a subtree | new, on `gg_tree`      | `gg_tree_undo`                                           |
+| Bridge tree ↔ supply chain            | new, on both           | `gg_tree_supply_chain`                                   |
+| Slots, actions, live rents, resolver     | new package            | `gg_shell_core`: `shell`                                 |
+| Workflow, dialog, step states         | new package            | `gg_shell_core`: `workflow`                              |
+| Chrome widgets                        | new package            | `gg_shell_shadcn`                                        |
+| Controls bound to elements            | new package            | `gg_shell` binds, `gg_shell_shadcn` draws                |
+| Screen document, commands, answers    | new package            | `gg_shell_core`: `supply`                                |
 | MCP server and its channel to the app | a package of its own   | not in this ticket; the interface it needs is            |
 
 `gg_router` 4.0.0 is a major version. Its public API stays as far as it
@@ -638,29 +638,49 @@ the bridge; nobody builds a second tree by hand.
 
 ## Packages
 
-The prototype keeps everything in `app_shell_prototype`, one folder per
-concept under `lib/src`. The dependencies point one way, which a test
-checks:
+Since the ticket
+[002](../tickets/002-cut-the-app-shell-into-packages.md) the shell consists of
+five packages. The dependencies point one way:
 
 ```text
-lib/src
-├─ ui_tree      schema, texts, values, rules, check   on gg_tree
-├─ workflow     steps and their status                on ui_tree
-├─ undo         histories of recorded changes         on gg_tree
-├─ search       search in all languages               on ui_tree
-├─ shell        slots, actions, resolver, commands    on ui_tree, workflow, undo
-├─ tree_supply  change node, filters, values, sinks   on ui_tree, supply_chain
-├─ supply       the scope `shell`                     on shell, tree_supply
-├─ automation   remote control                        on supply, tree_supply
-├─ navigation   the UI tree for the router            on shell, gg_router
-├─ app          AppModule, mounting, runtime          on all above but automation
-├─ widgets      chrome, controls, outlets             on app, search, shadcn_ui
-└─ apps         the demo: garden, plantings, watering plans, water taps,
-                and what only it needs: inspector, phone frame, script
+gg_tree_undo          histories of recorded changes      on gg_tree
+gg_tree_supply_chain  change node, filters, values, sinks  on gg_tree, supply_chain
+gg_shell_core         pure Dart                          on the two above
+├─ ui_tree      schema, texts, values, rules, check      on gg_tree
+├─ workflow     steps and their status                   on ui_tree
+├─ search       search in all languages                  on ui_tree
+├─ shell        slots, actions, resolver, commands       on ui_tree, workflow
+├─ supply       the scope `shell`                        on shell
+└─ automation   remote control                           on supply
+gg_shell              the behavior, without a look       on gg_shell_core, gg_router
+├─ navigation   the UI tree for the router
+├─ app          AppModule, mounting, runtime, control    on navigation
+└─ widgets      ShellApp, ShellView, ShellLook, pages    on app
+gg_shell_shadcn       the look: frame, controls, theme   on gg_shell, shadcn_ui
+app_shell_prototype   the demo: garden, plantings, watering plans, water taps,
+                      and what only it needs: inspector, phone frame, script
 ```
 
-All but the last four run without Flutter. The cut into packages is in the
-[app shell guide](../../../../doc/en/guides/app-shell-guide.md#cut-the-packages).
+What the packages hold is told in the
+[app shell guide](../../../../doc/en/guides/app-shell-guide.md#know-the-packages).
+
+### Behavior and look
+
+`gg_shell` decides, a look draws. `ShellLook` has a method for the app widget,
+the frame and a place without a view, and one builder per kind of control. A
+control gets a `ShellControl` with label, value, limits and the way to set it,
+and knows neither the tree nor the help. So a second app with a frame of its
+own overrides one method and keeps all controls.
+
+### What the cut has changed
+
+- **The router lets a layer keep in use what lies below it.** A place says so
+  with `showsBehind`; `gg_router` got `coversBelow` for it
+- **Each shell has a scope of its own.** Two shells in one parent scope would
+  have created the same nodes
+- **The position is read from the tree alone**, by `UiPosition` in the core.
+  The router adds the way to change it. So the core can be used and tested
+  without a router, with `TreeNavigation`
 
 ## What the prototype has corrected
 

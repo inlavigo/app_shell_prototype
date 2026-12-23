@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-12-23
+
+### Changed
+
+- Run the demo on the packages of the app shell
+- Set the ticket for own pages of regions to done
+
 ## 0.2.1 - 2026-12-23
 
 ### Changed

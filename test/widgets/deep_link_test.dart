@@ -4,11 +4,11 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
-import 'package:app_shell_prototype/src/widgets/shell_app.dart';
-import 'package:app_shell_prototype/src/app/shell_runtime.dart';
 import 'package:app_shell_prototype/src/apps/garden/garden_module.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 
 class _Storage implements ShellStorage {
   _Storage([this.values = const {}, this.isBroken = false]);
@@ -45,7 +45,9 @@ void main() {
     addTearDown(tester.view.reset);
     final runtime = ShellRuntime(const GardenModule());
     final storage = _Storage(saved, isBroken);
-    await tester.pumpWidget(ShellApp(runtime: runtime, storage: storage));
+    await tester.pumpWidget(
+      ShellApp(look: const ShadcnLook(), runtime: runtime, storage: storage),
+    );
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 50));
     return (runtime, storage);

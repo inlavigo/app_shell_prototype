@@ -8,7 +8,7 @@ Goal of all requirements here:
 
 ## req-int-001: Navigation is readable through the supply chain
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The position of every navigation hierarchy and the state of
   the shell are available as `supply_chain` nodes
@@ -19,7 +19,7 @@ Goal of all requirements here:
 
 ## req-int-002: Navigation is controllable through the supply chain
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Code outside the shell navigates by writing to a
   `supply_chain` node; the navigation itself need not run on the supply
@@ -30,7 +30,7 @@ Goal of all requirements here:
 
 ## req-int-003: Apps inside apps
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: An app is an independent unit, and apps can be put together as
   a tree of apps inside one app
@@ -52,7 +52,7 @@ Goal of all requirements here:
 
 ## req-int-005: An architecture guideline
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A guideline says how an app is built on the shell, which
   Flutter packages a following app shell needs, and what belongs into
@@ -63,7 +63,7 @@ Goal of all requirements here:
 
 ## req-int-006: App data that is a tree lives in the tree
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Data of an app that has the shape of a tree, such as the
   plantings of a garden, is kept in the `gg_tree` and not in the supply chain
@@ -76,7 +76,7 @@ Goal of all requirements here:
 
 ## req-int-007: Values pass between tree and supply chain
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: A value of the tree can be used in the supply chain, and a
   result of the supply chain can be written into the tree

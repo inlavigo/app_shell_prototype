@@ -12,7 +12,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-001: The whole app can be controlled from outside
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Everything a user can see and do in the app can be read and
   done through one interface, without the screen, so that an MCP server
@@ -23,7 +23,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-002: Nothing exists only in a widget
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Every state and every text the user sees is in the UI tree or
   in a supply chain node; a view keeps none of its own
@@ -34,7 +34,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-003: Every control is an element with a type and a value
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Every control is an element of the UI tree that says what kind
   of control it is, which values it accepts and where its value lives
@@ -47,7 +47,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-004: Every gesture has an equivalent
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: What a user does by dragging, swiping or pressing long can
   also be done by setting a value or running an action
@@ -57,7 +57,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-005: Passing messages are part of the model
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Confirmations, popovers, menus and messages can be read and
   answered from outside like any other place
@@ -80,7 +80,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-007: Three commands, each with an answer
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: The outside navigates to a place, runs an action or sets a
   value, and each command answers with success or with the reason it was
@@ -91,7 +91,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-008: The outside knows when the app has settled
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: After a command the outside can wait until state and
   transitions have settled, and is told what has changed
@@ -102,7 +102,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-009: Addresses do not change
 
-- Status: accepted
+- Status: done
 - Priority: must
 - Statement: Places, elements, actions and the items of lists have paths
   that depend neither on the language nor on the layout
@@ -112,7 +112,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-010: The outside reads in its own language
 
-- Status: accepted
+- Status: done
 - Priority: should
 - Statement: The outside can read all texts in a language it chooses,
   whatever language the screen shows
@@ -123,7 +123,7 @@ confirmed by Gabriel on 2026-12-23.
 
 ## req-auto-011: Outside control is limited, visible and logged
 
-- Status: accepted
+- Status: done
 - Priority: should
 - Statement: Actions that destroy something are marked as such; outside
   control can be limited to reading or to a list of actions, is visible to

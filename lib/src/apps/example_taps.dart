@@ -5,10 +5,8 @@
 // found in the LICENSE file in the root of this package.
 
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_tree/gg_tree.dart';
-
-import '../ui_tree/ui.dart';
-import '../ui_tree/ui_text.dart';
 
 // .............................................................................
 /// The taps of the garden. In a real app they are detected by a controller.

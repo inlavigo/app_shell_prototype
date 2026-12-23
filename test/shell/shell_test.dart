@@ -4,19 +4,12 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
-import 'package:app_shell_prototype/src/app/app_module.dart';
-import 'package:app_shell_prototype/src/app/shell_runtime.dart';
-import 'package:app_shell_prototype/src/apps/watering_plans/watering_plans_module.dart';
-import 'package:app_shell_prototype/src/app/host_module.dart';
 import 'package:app_shell_prototype/src/apps/garden/garden_module.dart';
-import 'package:app_shell_prototype/src/shell/shell.dart';
-import 'package:app_shell_prototype/src/shell/shell_action.dart';
-import 'package:app_shell_prototype/src/shell/shell_reader.dart';
-import 'package:app_shell_prototype/src/ui_tree/ui.dart';
-import 'package:app_shell_prototype/src/ui_tree/ui_node.dart';
-import 'package:app_shell_prototype/src/ui_tree/ui_value.dart';
+import 'package:app_shell_prototype/src/apps/watering_plans/watering_plans_module.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_tree/gg_tree.dart';
 
 /// A page with a child workflow that starts a child workflow of its own

@@ -382,13 +382,37 @@ packages:
     source: hosted
     version: "1.6.0"
   gg_router:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: gg_router
-      sha256: beebd7e34bb5a0a9c1b1e793b6d21c7e25f0b877556f2f803d3bbea03418e760
+      sha256: "098b1739bb62862e80b6ee9cc28351403bc063dae21a4c867e2c4c7901c8b3d0"
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.0"
+    version: "4.2.0"
+  gg_shell:
+    dependency: "direct main"
+    description:
+      name: gg_shell
+      sha256: "801c671ba5620ab0175f38cb1f9ea2e347816c6151a1f5457f99b51ca07036eb"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
+  gg_shell_core:
+    dependency: "direct main"
+    description:
+      name: gg_shell_core
+      sha256: f61af72429437aef291fe2e2e25d739df89ef082cc76faad78eecd65a6d9dcae
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
+  gg_shell_shadcn:
+    dependency: "direct main"
+    description:
+      name: gg_shell_shadcn
+      sha256: d54c3857c9e854984ba1838063cd706796e16622188541ad81745f2856e9ce09
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   gg_tree:
     dependency: "direct main"
     description:
@@ -398,15 +422,31 @@ packages:
     source: hosted
     version: "2.9.0"
   gg_tree_expressions:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: gg_tree_expressions
       sha256: a1bb61c5b73bbbd8bb4beeb35b710860b4d293b9eb4ca692cebf48cf6071a1ae
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
-  gg_value:
+  gg_tree_supply_chain:
     dependency: "direct main"
+    description:
+      name: gg_tree_supply_chain
+      sha256: "42733bebd451457023294a2d942ee989556649a93a1e5ca04797d979c318dfca"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
+  gg_tree_undo:
+    dependency: transitive
+    description:
+      name: gg_tree_undo
+      sha256: "84e67b7ae3d8dd0c1f9f452c375fd70e8e5f5cebd49039d5cfc5e5aa31b7d8de"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
+  gg_value:
+    dependency: transitive
     description:
       name: gg_value
       sha256: "7bb82b016b0c127831170c71e02b09cd9ecef059e246069763760e684fdc8984"
@@ -574,7 +614,7 @@ packages:
     source: hosted
     version: "0.13.0"
   material_ui:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: material_ui
       sha256: "78e38fa3f51c5210da9f4880a5ced6104286d03bec9852bc36339f204e80c626"
@@ -859,7 +899,7 @@ packages:
     source: hosted
     version: "5.7.0"
   supply_chain_flutter:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: supply_chain_flutter
       sha256: "449ad9b8e6983d81e9e5e755187d8fdbf62532bab50f794b0e0e84fab1e8984f"

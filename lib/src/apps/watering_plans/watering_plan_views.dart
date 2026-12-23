@@ -6,17 +6,11 @@
 
 import 'package:flutter/widgets.dart';
 import 'package:gg_json/gg_json.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 import 'package:gg_tree/gg_tree.dart';
 
-import '../../ui_tree/ui.dart';
-import '../../ui_tree/ui_node.dart';
-import '../../ui_tree/ui_text.dart';
-import '../../widgets/controls.dart';
-import '../../widgets/filtered_tiles.dart';
-import '../../widgets/live_rent.dart';
-import '../../widgets/place_page.dart';
-import '../../widgets/shell_scope.dart';
-import '../../widgets/shell_theme.dart';
 import 'watering_plan.dart';
 
 // #############################################################################
@@ -87,7 +81,7 @@ class ValvesView extends StatelessWidget {
               children: [
                 Text(
                   context.text(place.data['question']),
-                  style: ShellTexts.question,
+                  style: context.shellTheme.question,
                 ),
                 const SizedBox(height: 12),
                 ShellCard(
@@ -150,7 +144,9 @@ class TestRunView extends StatelessWidget {
               Text(
                 context.text(UiNode(place).textNamed('running')),
                 textAlign: TextAlign.center,
-                style: ShellTexts.row.copyWith(color: ShellColors.danger),
+                style: context.shellTheme.row.copyWith(
+                  color: context.shellTheme.colors.danger,
+                ),
               ),
           ],
         ),
